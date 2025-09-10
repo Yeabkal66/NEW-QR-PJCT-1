@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ event.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>{{ event.title }}</h1>
+  </header>
+
+  <main class="gallery">
+    {% for file in event.files %}
+      <div class="card">
+        {% if "BAAC" in file or "AgAC" in file %}
+          <img src="https://api.telegram.org/file/bot{{ os.getenv('BOT_TOKEN') }}/{{ file }}" alt="Photo">
+        {% else %}
+          <video controls>
+            <source src="https://api.telegram.org/file/bot{{ os.getenv('BOT_TOKEN') }}/{{ file }}" type="video/mp4">
+          </video>
+        {% endif %}
+        <a class="download-btn" href="https://api.telegram.org/file/bot{{ os.getenv('BOT_TOKEN') }}/{{ file }}" download>⬇ Download</a>
+      </div>
+    {% endfor %}
+  </main>
+</body>
+</html>

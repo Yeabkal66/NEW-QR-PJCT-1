@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Gallery</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>📸 Event Gallery</h1>
+    <p>Scan the QR code to open your event gallery</p>
+  </header>
+
+  <main>
+    {% if events %}
+      <ul>
+        {% for event_id, event in events.items() %}
+          <li>
+            <a href="/event/{{ event_id }}">{{ event.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No events yet. Stay tuned!</p>
+    {% endif %}
+  </main>
+</body>
+</html>
